@@ -88,6 +88,7 @@
     pciutils
     gnumake
     btop
+    gnupg
   ];
   services.resolved = {
     enable = true;
