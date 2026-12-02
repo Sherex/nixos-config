@@ -44,6 +44,24 @@
       )
     '';
 
+    home.file.".config/nvim/after/queries/yaml/injections.scm".text = /* scheme */ ''
+      ;; Comment above YAML key-value pair:
+      ;; # bash
+      ;; prop: |
+      ;;   echo 123
+      (
+        (comment) @injection.language
+        .
+        (block_mapping_pair
+          value: (block_node
+            (block_scalar) @injection.content))
+        (#lua-match? @injection.language "^#+%s*[a-zA-Z0-9_-]+%s*$")
+        (#gsub! @injection.language "^#+%s*" "")
+        (#gsub! @injection.language "%s*$" "")
+        (#set! injection.combined)
+      )
+    '';
+
     programs.bash.initExtra = lib.mkMerge [
       # A workaround for terminals in Neovim to use when inside a nix devshell
       "export NVIM_SYSTEM_SHELL=$SHELL"
