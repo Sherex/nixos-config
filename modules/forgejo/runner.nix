@@ -30,7 +30,7 @@ in
           "ubuntu-24.04:docker://ghcr.io/catthehacker/ubuntu:act-24.04"
           "ubuntu-22.04:docker://ghcr.io/catthehacker/ubuntu:act-22.04"
           # Custom
-          "nixos-full:docker://git.i-h.no/sherex/nixos-ci-image@sha256:72be13dbda62f6cd9cc8ca2749f5ceaf39ea3bdad55601d0f07cfd08c8b27d7b"
+          "nixos-full:docker://git.i-h.no/sherex/nixos-ci-image:full-nixos-26.05"
           # Native (Shudders...)
           # "native:host"
         ];
