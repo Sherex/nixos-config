@@ -24,7 +24,6 @@ in
 
   config = lib.mkIf cfg.enable {
     boot.initrd.systemd = {
-      enable = true; # Default in 26.05
       services.create-update-swap-file = {
         # Specify dependencies explicitly
         unitConfig.DefaultDependencies = false;
