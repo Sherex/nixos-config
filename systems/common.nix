@@ -93,6 +93,7 @@
   services.resolved = {
     enable = true;
     settings.Resolve.FallbackDNS = [
+      "192.168.0.1"
       "1.1.1.1"
     ];
   };
