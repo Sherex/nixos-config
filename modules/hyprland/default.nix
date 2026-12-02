@@ -109,7 +109,10 @@ in {
 
           misc = {
             disable_hyprland_logo = true;
+
             disable_splash_rendering = true;
+            enable_anr_dialog = true; # Application not responding dialog
+            anr_missed_pings = 15;
           };
 
           ecosystem = {
