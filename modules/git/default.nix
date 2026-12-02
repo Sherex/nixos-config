@@ -71,6 +71,7 @@
         gcb = "git checkout -B";
         gd = "git diff";
         gds = "git diff --staged";
+        gref = "git reflog --date=relative --format='%C(auto)%h %<|(20)%gd %C(blue)%cr%C(reset) %gs (%s)'";
       };
     };
   };
