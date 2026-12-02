@@ -58,6 +58,7 @@ in
         snapcp = "$HOME/.config/sway/scripts.d/snapshot-pre-post.sh";
         new-project = "curl -sSL https://github.com/Sherex/ts-template/raw/main/create.sh | bash -s ";
         dragdrop = "${lib.getExe pkgs.dragon-drop}";
+        hwinfo = "inxi -M -C -m -G -D -N -A -xx -c 0";
 
         ## Shortcuts
         ec = "$EDITOR -S /etc/nixos/Session.vim";
