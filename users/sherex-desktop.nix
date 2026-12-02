@@ -3,7 +3,6 @@
 {
   imports = [
     ../users/common.nix
-    ../modules/power-management
     ../modules/foot
     ../modules/qutebrowser
     ../modules/librewolf

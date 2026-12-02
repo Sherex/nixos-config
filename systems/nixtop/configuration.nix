@@ -5,6 +5,7 @@
     ./hardware.nix
     ../common-desktop.nix
     ../../modules/hibernate
+    ../../modules/power-management
   ];
 
   networking.hostName = "NixTop";
