@@ -89,6 +89,9 @@ in
         proxyPass = "http://unix:${config.services.forgejo.settings.server.HTTP_ADDR}";
         extraConfig = ''
           client_max_body_size 1g;
+          allow 127.0.0.1;
+          allow 100.70.0.0/16; # Tailscale
+          deny all;
         '';
       };
       locations."/metrics" = {
