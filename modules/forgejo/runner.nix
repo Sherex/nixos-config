@@ -10,6 +10,11 @@ let
   name = "forgejo";
   cfg = config.${name};
   forgejoCfg = config.services.forgejo;
+  firstOrVal = val:
+  if builtins.isList val then
+    builtins.head val
+  else
+    val;
 in
 {
   options.${name}.localRunner.enable = lib.mkEnableOption name;
@@ -76,7 +81,7 @@ in
       directories = [
         # Expects service to use DynamicUser
         {
-          directory = "/var/lib/private/${config.systemd.services.gitea-runner-local.serviceConfig.StateDirectory}";
+          directory = "/var/lib/private/${firstOrVal config.systemd.services.gitea-runner-local.serviceConfig.StateDirectory}";
           user = "nobody";
           group = "nogroup";
           mode = "u=rwx,g=,o=";
