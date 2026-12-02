@@ -17,8 +17,7 @@
   // as they're prone to be hijacked by replacing their IP addresses.
   // see https://github.com/tailscale/tailscale/issues/3800 for more information.
   "hosts": {
-    "router": "10.1.0.1/32",
-    "lan-houseoffoss": "10.1.0.0/16",
+    "router": "192.168.0.1/32",
   },
   "acls": [
     {
@@ -29,7 +28,7 @@
   ],
   "autoApprovers": {
     "routes": {
-      "10.1.0.0/16": ["group:trusted", "tag:trusted"],
+      "192.168.0.0/16": ["group:trusted", "tag:trusted"],
     },
     "exitNode": ["group:trusted", "tag:trusted"],
   },
