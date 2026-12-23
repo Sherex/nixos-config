@@ -1,4 +1,3 @@
-# Src: https://github.com/felschr/nixos-config/blob/10e76a521b232dafa1c398120c046c1e0abdafb2/services/forgejo/runner.nix#L9
 {
   config,
   pkgs,
@@ -10,6 +9,8 @@ let
   name = "forgejo";
   cfg = config.${name};
   forgejoCfg = config.services.forgejo;
+  forgejo = lib.getExe forgejoCfg.package;
+  registrationDir = "/var/lib/forgejo-runner-registration";
   firstOrVal = val:
   if builtins.isList val then
     builtins.head val
@@ -20,14 +21,13 @@ in
   options.${name}.localRunner.enable = lib.mkEnableOption name;
 
   config = lib.mkIf cfg.localRunner.enable {
-    services.gitea-actions-runner = {
-      package = pkgs.forgejo-runner;
-      instances.local = {
-        enable = true;
-        url = config.services.forgejo.settings.server.ROOT_URL;
-        tokenFile = ""; # dynamically retrieved from Forgejo (see further below)
-        name = config.networking.hostName;
-        labels = [
+    # Partial source: https://github.com/felschr/nixos-config/blob/52fa1b785d8490ddffc44cec3fe0209ac36cdc3d/services/forgejo/runner.nix  config = lib.mkIf cfg.localRunner.enable {
+    services.forgejo-runner.instances.local = {
+      enable = true;
+      settings = {
+        server.connections.default.url = config.services.forgejo.settings.server.ROOT_URL;
+        runner.capacity = 4;
+        runnner.labels = [
           "node-latest:docker://node:26-trixie"
           "node-26-trixie:docker://node:26-trixie"
           # Shims for GH workflows
@@ -39,49 +39,66 @@ in
           # Native (Shudders...)
           # "native:host"
         ];
-        hostPackages = with pkgs; [
-          # default
-          bash
-          coreutils
-          curl
-          gawk
-          gitMinimal
-          gnused
-          nodejs
-          wget
-
-          nix
-        ];
-        settings = {
-          container.network = "host";
-          runner.capacity = 4;
-        };
+        container.network = "host";
       };
+      secrets.server.connections.default = {
+        uuid = "/run/forgejo/forgejo-runner-uuid";
+        token_url = "/run/forgejo/forgejo-runner-token";
+      };
+      hostPackages = with pkgs; [
+        # default
+        bash
+        coreutils
+        curl
+        gawk
+        gitMinimal
+        gnused
+        nodejs
+        wget
+
+        nix
+      ];
     };
 
-    nix.settings.allowed-users = [ "gitea-runner" ];
-    nix.settings.trusted-users = [ "gitea-runner" ];
+    nix.settings.allowed-users = [ "forgejo-runner-local" ];
+    nix.settings.trusted-users = [ "forgejo-runner-local" ];
 
-    # automatically get registration token from forgejo
-    systemd.services.forgejo.postStart = lib.mkBefore ''
-      ${pkgs.bash}/bin/bash -c '(while ! ${pkgs.netcat-openbsd}/bin/nc -z -U ${forgejoCfg.settings.server.HTTP_ADDR}; do echo "Waiting for unix ${forgejoCfg.settings.server.HTTP_ADDR} to open..."; sleep 2; done); sleep 2'
-      actions="${lib.getExe config.services.forgejo.package} actions"
-      echo -n TOKEN= > /run/forgejo/forgejo-runner-token
-      $actions generate-runner-token >> /run/forgejo/forgejo-runner-token
-    '';
-
-    systemd.services.gitea-runner-local.serviceConfig = {
-      EnvironmentFile = [ "/run/forgejo/forgejo-runner-token" ];
+    # Offline registration: keep one stable uuid/secret pair across restarts.
+    # forgejo-cli actions register is idempotent for the same secret.
+    systemd.services.forgejo = {
+      # postStart runs as the forgejo user under ProtectSystem=strict, so it
+      # cannot create the directory itself; systemd owns creation and chown.
+      serviceConfig = {
+        StateDirectory = "forgejo-runner-registration";
+        StateDirectoryMode = "0700";
+      };
+      postStart = lib.mkBefore ''
+        set -eu
+        ${pkgs.bash}/bin/bash -c '(while ! ${pkgs.netcat-openbsd}/bin/nc -z -U ${forgejoCfg.settings.server.HTTP_ADDR}; do echo "Waiting for unix ${forgejoCfg.settings.server.HTTP_ADDR} to open..."; sleep 2; done); sleep 2'
+        if [ ! -s ${registrationDir}/secret ]; then
+          ${forgejo} forgejo-cli actions generate-secret > ${registrationDir}/secret
+          ${pkgs.coreutils}/bin/chmod 0600 ${registrationDir}/secret
+        fi
+        ${forgejo} forgejo-cli actions register \
+          --secret-file ${registrationDir}/secret \
+          --name ${lib.escapeShellArg config.networking.hostName} > ${registrationDir}/uuid.tmp
+        # Only replace the stable uuid once registration succeeded.
+        ${pkgs.coreutils}/bin/mv -f ${registrationDir}/uuid.tmp ${registrationDir}/uuid
+        ${pkgs.coreutils}/bin/install -m 0600 ${registrationDir}/secret /run/forgejo/forgejo-runner-token
+        ${pkgs.coreutils}/bin/install -m 0600 ${registrationDir}/uuid /run/forgejo/forgejo-runner-uuid
+      '';
     };
 
-    systemd.services.gitea-runner-local.wants = [ "forgejo.service" ];
-    systemd.services.gitea-runner-local.after = [ "forgejo.service" ];
+    systemd.services."forgejo-runner-local" = {
+      wants = [ "forgejo.service" ];
+      after = [ "forgejo.service" ];
+    };
 
     environment.persistence."/persistent/safe" = {
       directories = [
         # Expects service to use DynamicUser
         {
-          directory = "/var/lib/private/${firstOrVal config.systemd.services.gitea-runner-local.serviceConfig.StateDirectory}";
+          directory = "/var/lib/private/${firstOrVal config.systemd.services.forgejo-runner-local.serviceConfig.StateDirectory}";
           user = "nobody";
           group = "nogroup";
           mode = "u=rwx,g=,o=";
@@ -90,8 +107,8 @@ in
     };
     assertions = [
       {
-        assertion = !!config.systemd.services.gitea-runner-local.serviceConfig.DynamicUser;
-        message = "Current persistance directory configuration for Gitea Actions Runner expects gitea-runner-local DynamicUser service setting to be enabled";
+        assertion = !!config.systemd.services.forgejo-runner-local.serviceConfig.DynamicUser;
+        message = "Current persistance directory configuration for Forgejo Actions Runner expects forgejo-runner-local DynamicUser service setting to be enabled";
       }
     ];
   };
