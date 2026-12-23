@@ -14,6 +14,7 @@ in
     port = port;
     openRegistration = false;
     database = {
+      createLocally = false;
       uri = "sqlite://${data_path}/atuin.db";
     };
   };
