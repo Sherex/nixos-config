@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797831594,
-        "narHash": "sha256-g3pRPnE1Tp53eoaaEpDQSryDX2CSKh25rW2f+Hz+l78=",
-        "rev": "3e14a26897708a94c42a5ffdf1a5b5b20a46138f",
+        "lastModified": 1797949780,
+        "narHash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w=",
+        "rev": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
         "type": "tarball",
-        "url": "https://git.i-h.no/api/v1/repos/Sherex/disko/archive/3e14a26897708a94c42a5ffdf1a5b5b20a46138f.tar.gz"
+        "url": "https://git.i-h.no/api/v1/repos/Sherex/disko/archive/2e99380b326b8007a24c3ab27551a9de8c652e1c.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -25,11 +25,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797920665,
-        "narHash": "sha256-yZuW6rHmTeupJsav/wrLQDd98EelpRHY67BN71h4G/A=",
-        "rev": "69436795f4d77a0db0af50be012a19f746a44517",
+        "lastModified": 1798625128,
+        "narHash": "sha256-UJsOFe6Ii5MK8bjpIAvvWugGlc5MQIulBgBoJhVvVmI=",
+        "rev": "92be9b8251824b857fdc27ace1b413b00a3a53d3",
         "type": "tarball",
-        "url": "https://git.i-h.no/api/v1/repos/Sherex/home-manager/archive/69436795f4d77a0db0af50be012a19f746a44517.tar.gz"
+        "url": "https://git.i-h.no/api/v1/repos/Sherex/home-manager/archive/92be9b8251824b857fdc27ace1b413b00a3a53d3.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -105,11 +105,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "lastModified": 1798585937,
+        "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
+        "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
         "type": "tarball",
-        "url": "https://git.i-h.no/api/v1/repos/Sherex/nixpkgs/archive/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6.tar.gz"
+        "url": "https://git.i-h.no/api/v1/repos/Sherex/nixpkgs/archive/0a961f2ba865a8881a7689536f72d7a37a9b0c9b.tar.gz"
       },
       "original": {
         "type": "tarball",
