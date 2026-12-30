@@ -5,15 +5,15 @@
   home-manager.users.sherex = { pkgs, ... }: {
     programs.rofi = {
       enable = true;
-      font = "hack 10";
-      terminal = "${config.home-manager.users.sherex.programs.bash.sessionVariables.TERMINAL}";
-      theme = "${ ./themes }/theme.rasi";
-      extraConfig = {
+      settings = {
+        font = "hack 10";
+        terminal = "${config.home-manager.users.sherex.programs.bash.sessionVariables.TERMINAL}";
         modi = "combi";
         show-icons = true;
         ssh-command = "{terminal} -e {ssh-client} {host} [-p {port}]";
 	      combi-modi = "drun,ssh";
       };
+      theme = "${ ./themes }/theme.rasi";
       plugins = with pkgs; [
         rofi-calc
       ];
