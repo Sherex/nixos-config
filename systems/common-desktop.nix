@@ -18,5 +18,6 @@
     nssmdns4 = true;
     openFirewall = true;
   };
+  services.bootvine.enable = true;
 }
 
