@@ -27,7 +27,7 @@ in
       settings = {
         server.connections.default.url = config.services.forgejo.settings.server.ROOT_URL;
         runner.capacity = 4;
-        runnner.labels = [
+        runner.labels = [
           "node-latest:docker://node:26-trixie"
           "node-26-trixie:docker://node:26-trixie"
           # Shims for GH workflows
