@@ -31,9 +31,10 @@
     enable = true;
     nssmdns4 = true;
     openFirewall = true;
-    publish = {
-      enable = true;
-      userServices = true;
+    settings = {
+      publish.disable-publishing = false;
+      publish.disable-user-service-publishing = false;
+      publish.publish-addresses = true;
     };
   };
   services.printing = {
